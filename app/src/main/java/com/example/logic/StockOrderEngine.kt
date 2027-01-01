@@ -193,6 +193,12 @@ object StockOrderEngine {
         if (quantity.isNaN() || quantity.isInfinite()) {
             return QuantityValidationResult.Invalid("Invalid quantity number")
         }
+        if (availableStock.isNaN() || availableStock.isInfinite() || availableStock < 0.0) {
+            return QuantityValidationResult.Invalid("Available stock must be a finite, non-negative number")
+        }
+        if (minOrderQty.isNaN() || minOrderQty.isInfinite() || minOrderQty <= 0.0) {
+            return QuantityValidationResult.Invalid("Minimum order quantity must be a finite number greater than zero")
+        }
         if (quantity <= 0.0) {
             return QuantityValidationResult.Invalid("Quantity must be greater than zero")
         }

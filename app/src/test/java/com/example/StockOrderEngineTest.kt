@@ -95,6 +95,15 @@ class StockOrderEngineTest {
     }
 
     @Test
+    fun testRejectInvalidStockAndMinimumOrderConfiguration() {
+        assertTrue(StockOrderEngine.validateQuantity(1.0, Double.NaN) is StockOrderEngine.QuantityValidationResult.Invalid)
+        assertTrue(StockOrderEngine.validateQuantity(1.0, Double.POSITIVE_INFINITY) is StockOrderEngine.QuantityValidationResult.Invalid)
+        assertTrue(StockOrderEngine.validateQuantity(1.0, -1.0) is StockOrderEngine.QuantityValidationResult.Invalid)
+        assertTrue(StockOrderEngine.validateQuantity(1.0, 10.0, 0.0) is StockOrderEngine.QuantityValidationResult.Invalid)
+        assertTrue(StockOrderEngine.validateQuantity(1.0, 10.0, Double.NaN) is StockOrderEngine.QuantityValidationResult.Invalid)
+    }
+
+    @Test
     fun testAcceptValidQuantity() {
         val result = StockOrderEngine.validateQuantity(
             quantity = 15.0,
